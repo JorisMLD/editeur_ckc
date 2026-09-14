@@ -447,49 +447,75 @@ def procedure_cost(
 # INTERFACE — BOUTONS EN GRILLE
 # ============================================================
 
+def short_label(code: str) -> str:
+    """
+    Libellé court pour les boutons : retire les préfixes techniques
+    (op_, cont_, proc_) qui consomment la place sans distinguer les éléments.
+    La clef réelle, elle, reste inchangée (c'est elle qui lie les fichiers).
+    """
+    s = str(code)
+    for prefix in ("op_", "cont_", "proc_"):
+        if s.startswith(prefix):
+            return s[len(prefix):]
+    return s
+
 def button_grid(labels: dict, prefix: str, ncols: int):
-    """Grille de boutons : chaque clic ajoute la clef au déroulement courant."""
+    """
+    Grille de boutons : chaque clic ajoute la clef au déroulement courant.
+    Le bouton porte la clef abrégée ; le nom complet apparaît en infobulle.
+    """
     cols = st.columns(ncols)
     for i, (code, label) in enumerate(labels.items()):
         with cols[i % ncols]:
-            if st.button(str(label), key=f"{prefix}_{code}"):
+            if st.button(short_label(code), key=f"{prefix}_{code}", help=str(label)):
                 st.session_state.current_proc["deroulement"].append(code)
                 st.rerun()
 
-def button_grid_grouped(df: pd.DataFrame, prefix: str, ncols: int, expanded: bool = True):
+def button_grid_grouped(df: pd.DataFrame, prefix: str, ncols: int, show_cat: bool = True):
     """
-    Grille de boutons regroupée par catégorie.
-    Chaque catégorie est un bloc repliable (expander).
+    Grille de boutons en flux continu.
+    Le changement de catégorie insère une simple case colorée non cliquable,
+    qui occupe un emplacement comme un bouton et n'interrompt pas le flux :
+    la liste reste aussi compacte que possible.
     df doit avoir une colonne 'nom' et 'categorie', indexé par clef.
     """
     if df is None or df.empty:
         st.caption("Aucun élément chargé.")
         return
 
-    has_cat = "categorie" in df.columns and df["categorie"].astype(str).str.strip().any()
+    has_cat = (
+        show_cat
+        and "categorie" in df.columns
+        and df["categorie"].fillna("").astype(str).str.strip().any()
+    )
 
-    if not has_cat:
-        # Pas de catégorie : grille simple
-        button_grid(df["nom"].to_dict(), prefix, ncols)
-        return
+    # Construire la séquence des cases : ("sep", texte) ou ("btn", clef, nom)
+    items = []
+    current_cat = None
+    for code, row in df.iterrows():
+        if has_cat:
+            cat = str(row.get("categorie", "") or "").strip() or "(sans catégorie)"
+            if cat != current_cat:
+                current_cat = cat
+                items.append(("sep", cat, ""))
+        items.append(("btn", code, str(row["nom"])))
 
-    # Conserver l'ordre d'apparition des catégories
-    seen = []
-    for cat in df["categorie"].fillna("").astype(str):
-        c = cat.strip() or "(sans catégorie)"
-        if c not in seen:
-            seen.append(c)
-
-    for cat in seen:
-        mask = df["categorie"].fillna("").astype(str).str.strip().replace("", "(sans catégorie)") == cat
-        sub = df[mask]
-        with st.expander(f"{cat}  ({len(sub)})", expanded=expanded):
+    # Placement séquentiel : une nouvelle ligne de colonnes tous les ncols
+    cols = None
+    for i, item in enumerate(items):
+        if i % ncols == 0:
             cols = st.columns(ncols)
-            for i, (code, row) in enumerate(sub.iterrows()):
-                with cols[i % ncols]:
-                    if st.button(str(row["nom"]), key=f"{prefix}_{code}"):
-                        st.session_state.current_proc["deroulement"].append(code)
-                        st.rerun()
+        with cols[i % ncols]:
+            if item[0] == "sep":
+                st.markdown(
+                    f"<div class='cat-sep' title='{item[1]}'>{item[1]}</div>",
+                    unsafe_allow_html=True,
+                )
+            else:
+                code, nom = item[1], item[2]
+                if st.button(short_label(code), key=f"{prefix}_{code}", help=nom):
+                    st.session_state.current_proc["deroulement"].append(code)
+                    st.rerun()
 
 
 # ============================================================
@@ -846,11 +872,67 @@ def export_docx(
 # ============================================================
 # CSS
 # ============================================================
+# Le style des boutons (taille de police) est injecté plus bas,
+# une fois le réglage de la barre latérale connu — voir inject_button_css().
 st.markdown("""
 <style>
-div.stButton > button { font-size: 0.9rem; padding: 0.25rem 0.5rem; }
+/* Boutons de la grille : libellé sur UNE seule ligne, tronqué avec « … »
+   même pour une chaîne sans espace (break/wrap désactivés explicitement). */
+div.stButton > button,
+div.stButton > button *,
+div[data-testid="stButton"] > button,
+div[data-testid="stButton"] > button * {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    line-height: 1.2 !important;
+}
+div.stButton > button,
+div[data-testid="stButton"] > button {
+    padding: 0.25rem 0.5rem;
+    height: auto !important;
+    min-height: 2rem;
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+/* Séparateur de catégorie : occupe une case, même gabarit qu'un bouton,
+   fond coloré, non cliquable, texte tronqué sur une ligne. */
+.cat-sep {
+    background: #dce6f2;
+    border: 1px solid #b6c9de;
+    color: #23456b;
+    font-weight: 600;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: none;
+}
 </style>
 """, unsafe_allow_html=True)
+
+def inject_button_css(font_size: float):
+    """Applique la taille de police choisie aux boutons des grilles."""
+    st.markdown(
+        f"""<style>
+        div.stButton > button, div.stButton > button *,
+        div[data-testid="stButton"] > button, div[data-testid="stButton"] > button * {{
+            font-size: {font_size}rem !important;
+        }}
+        </style>""",
+        unsafe_allow_html=True,
+    )
 
 
 # ============================================================
@@ -863,8 +945,9 @@ _defaults = {
     "inframaths":      None,
     "profils":         None,
     "profil_actif":    "Nominal",
-    "ops_cols":        5,
-    "sig_cols":        5,
+    "ops_cols":        3,
+    "sig_cols":        3,
+    "btn_font":        0.70,
 }
 for _k, _v in _defaults.items():
     if _k not in st.session_state:
@@ -932,7 +1015,13 @@ st.sidebar.divider()
 st.sidebar.subheader("Affichage grilles")
 st.session_state.ops_cols = st.sidebar.slider("Colonnes opérateurs", 2, 10, st.session_state.ops_cols)
 st.session_state.sig_cols = st.sidebar.slider("Colonnes contrôles",  2, 10, st.session_state.sig_cols)
-st.session_state.cat_expanded = st.sidebar.checkbox("Catégories dépliées par défaut", value=True)
+st.session_state.btn_font = st.sidebar.slider(
+    "Taille du texte des boutons", 0.50, 1.10, st.session_state.btn_font, step=0.05,
+    help="Réduire si les noms sont tronqués sur un écran peu résolu.",
+)
+st.session_state.show_cat = st.sidebar.checkbox(
+    "Afficher les séparateurs de catégorie", value=True
+)
 _height_presets = {"Compact": 350, "Moyen": 500, "Grand": 700, "Très grand": 900}
 _preset_choice = st.sidebar.radio(
     "Hauteur zone boutons",
@@ -1119,21 +1208,22 @@ if "current_proc" in st.session_state:
                 f"Total : {sum(pc.values()):.1f}"
             )
 
-    # Grilles de boutons (regroupées par catégorie, blocs repliables)
+    # Grilles de boutons (grille continue, séparateur à chaque catégorie)
     # Chaque grille a son propre conteneur à défilement indépendant :
     # faire défiler les opérateurs ne déplace pas les contrôles, et inversement.
     # La zone déroulement/métriques ci-dessus reste visible dans tous les cas.
-    exp = st.session_state.get("cat_expanded", True)
+    inject_button_css(st.session_state.get("btn_font", 0.80))
+    show_cat = st.session_state.get("show_cat", True)
     grid_height = st.session_state.get("grid_height", 450)
     cL, cR = st.columns(2)
     with cL:
         st.markdown("### Opérateurs")
         with st.container(height=grid_height):
-            button_grid_grouped(ops, "op", st.session_state.ops_cols, expanded=exp)
+            button_grid_grouped(ops, "op", st.session_state.ops_cols, show_cat=show_cat)
     with cR:
         st.markdown("### Contrôles")
         with st.container(height=grid_height):
-            button_grid_grouped(ctrl, "sig", st.session_state.sig_cols, expanded=exp)
+            button_grid_grouped(ctrl, "sig", st.session_state.sig_cols, show_cat=show_cat)
 
     # Bouton corriger
     c_corr, _, _ = st.columns([1, 3, 1])
