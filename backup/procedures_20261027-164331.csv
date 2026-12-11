@@ -1,0 +1,12 @@
+clef,nom,description,deroulement,deme_clic_simple,deme_clic_objet,deme_double_clic,deme_clic_maintenu,deme_depl_libre,deme_depl_pointeur_point,deme_perc_metrique,deme_perc_euclidienne,deme_perc_forme
+Segment,P1.3,Construire un segment de 5 cm en utilisant Grille,op_mes_dist|op_sgt-pts_const_out_seg,0,8,0,0,0,8,0,0,0
+Segment1.2,P1.2,Construire un segment et déterminer la mesure avec Distance.,cont_inst_seg|op_mes_ang_ang|cont_visu_mesu_dist,0,5,0,0,0,5,1,0,0
+Segment 1.1,P1.1,Construire un segment de 5 cm avec décimètre,op_seg_dec|cont_instr_mesu_deci,0,4,0,0,1,3,0,0,0
+Segment 2.1,P2.1,Construire un segment et ajuster sa  longueur au jugé,op_sgt-pts_vol_out_seg|cont_visu_mesu_lect,0,4,0,0,2,2,0,0,0
+Segment 2.2,P2.2,Construire un segment initial avec décimètre et ajuster sa longueur ensuite,op_sgt-pts_vol_out_dec|cont_instr_mesu_deci|op_mes_dec|op_pointeur_depl_prec|cont_visu_mesu_lect,0,8,0,1,2,8,0,0,0
+Segment 2.3,P2.3,Construire un segment initial avec segment et ajuster sa longueur avec Distance,cont_theo_seg|op_sgt-pts_vol_out_seg|cont_instr_mesure_longueur|op_mes_long|cont_visu_mesu_lect,0,6,0,0,2,4,0,0,0
+Segment 2.5,P2.5,Construire une demi-droitel'arrêter à 5 cm au jugé : échec,op_dte_pts_vol_out_demidte,0,4,0,0,2,2,0,0,0
+Segment 2.6,P2.6,"Construire une demi-droite, prendre mesure avec dècimètre : échec",op_dte_pts_vol_out_demidte|cont_instr_mesu_deci,0,4,0,0,2,2,0,0,0
+Segment 2.7,P2.7,"Construire une demi-droite, ajuster avec Distance : échec",cont_theo_seg|op_dte_pts_vol_out_demidte|cont_instr_mesu_dist,0,4,0,0,2,2,0,0,0
+Segment 2.8,P2.8,"Construire une demi-droite, ajuster avec Longueur : échec",op_dte_pts_vol_out_demidte|cont_instr_mesure_longueur,0,4,0,0,2,2,0,0,0
+Segment 2.4,P2.4,Construire un segment et ajuster la longueur avec Longueur,op_dte_pts_vol_out_demidte|cont_instr_mesu_deci|cont_theo_seg|op_sgt-pts_vol_out_seg|cont_instr_mesure_longueur|op_mes_dist|cont_visu_mesu_lect,0,12,0,0,4,8,0,0,0

@@ -1,0 +1,3 @@
+clef,nom,description,deroulement,deme_clic_simple,deme_clic_objet,deme_double_clic,deme_clic_maintenu,deme_depl_libre,deme_depl_pointeur_point,deme_perc_metrique,deme_perc_euclidienne,deme_perc_forme
+P1.1 Sgt,P1.1 segment,(construire un segment de 5 centimètres avec Double-décimètre),cont_theo_seg|op_seg_dec|cont_visu_mesu_lect,0,4,0,0,1,3,0,0,0
+P1.1 Perpendiculaire,P1.1 Perpendiculaire,Forme d'angle droit avec l'outil perpendiculaire en construisant directement la droite passant par A contrôle a posteriori visuel,cont_theo_perp|op_perp|cont_inst_perp,0,4,0,0,0,4,0,2,0

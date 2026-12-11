@@ -1,0 +1,33 @@
+clef,nom,description,deroulement,deme_clic_simple,deme_clic_objet,deme_double_clic,deme_clic_maintenu,deme_depl_libre,deme_depl_pointeur_point,deme_perc_metrique,deme_perc_euclidienne,deme_perc_forme,deme_identification
+Segment,P1.3,Construire un segment de 5 cm en utilisant Grille,op_mes_dist|op_sgt-pts_const_out_seg,0,8,0,0,0,8,0,0,0,0
+Segment1.2,P1.2,Construire un segment et déterminer la mesure avec Distance.,cont_inst_seg|op_mes_ang_ang|cont_visu_mesu_dist,0,5,0,0,0,5,1,0,0,0
+Segment 1.1,P1.1,Construire un segment de 5 cm avec décimètre,op_seg_dec|cont_instr_mesu_deci,0,4,0,0,1,3,0,0,0,0
+Segment 2.1,P2.1,Construire un segment et ajuster sa  longueur au jugé,op_sgt-pts_vol_out_seg|cont_visu_mesu_lect,0,4,0,0,2,2,0,0,0,0
+Segment 2.2,P2.2,Construire un segment initial avec décimètre et ajuster sa longueur ensuite,cont_theo_seg|op_sgt-pts_vol_out_dec|cont_visu_mesu_lect,0,4,0,0,2,2,0,0,0,0
+Segment 2.3,P2.3,Construire un segment initial avec segment et ajuster sa longueur avec Distance,cont_theo_seg|op_sgt-pts_vol_out_seg|cont_instr_mesure_longueur|op_mes_long|cont_visu_mesu_lect,0,6,0,0,2,4,0,0,0,0
+Segment 2.5,P2.5,Construire une demi-droitel'arrêter à 5 cm au jugé : échec,op_dte_pts_vol_out_demidte,0,4,0,0,2,2,0,0,0,0
+Segment 2.6,P2.6,"Construire une demi-droite, prendre mesure avec dècimètre : échec",op_dte_pts_vol_out_demidte|cont_instr_mesu_deci,0,4,0,0,2,2,0,0,0,0
+Segment 2.7,P2.7,"Construire une demi-droite, ajuster avec Distance : échec",cont_theo_seg|op_dte_pts_vol_out_demidte|cont_instr_mesu_dist,0,4,0,0,2,2,0,0,0,0
+Segment 2.8,P2.8,"Construire une demi-droite, ajuster avec Longueur : échec",op_dte_pts_vol_out_demidte|cont_instr_mesure_longueur,0,4,0,0,2,2,0,0,0,0
+Segment 2.4,P2.4,Construire un segment et ajuster la longueur avec Longueur,op_dte_pts_vol_out_demidte|cont_instr_mesu_deci|cont_theo_seg|op_sgt-pts_vol_out_seg|cont_instr_mesure_longueur|op_mes_dist|cont_visu_mesu_lect,0,12,0,0,4,8,0,0,0,0
+SGT DIST ED11,ED 11,Segment + Distance,cont_theo_seg|op_pointeur_depl_prec|op_sgt-pts_vol_out_seg|cont_visu_mesu_jugé|op_pointeur_depl_prec|op_pointeur_depl_prec|op_pointeur_reduire|cont_visu_mesu_jugé|op_mes_dist|op_pointeur_reduire|op_pointeur_reduire|op_pointeur_depl_prec|op_pointeur_agran|op_pointeur_reduire|op_pointeur_agran,0,8,0,10,2,26,8,0,0,0
+SGT DIST ED18,ED 18,Segment + Distance,cont_theo_seg|op_sgt-pts_vol_out_seg|op_mes_dist|op_pointeur_reduire|cont_visu_mesu_lect,0,8,0,1,2,8,1,0,0,0
+SGT DIST ED14,ED 14,Segment + Distance,cont_theo_seg|cont_theo_seg|op_sgt-pts_vol_out_seg|cont_visu_mesu_jugé|op_mes_dist|cont_visu_mesu_lect|op_pointeur_reduire|op_pointeur_agran|cont_visu_mesu_lect,0,8,0,2,2,10,3,0,0,0
+SGT DIST ED15,ED 15,Segment + Distance,cont_theo_seg|op_mes_dist|cont_visu_mesu_lect|op_sgt-pts_const_out_seg,0,8,0,0,0,8,0,0,0,0
+SGT DIST ED13,EC13,Segment + Distance P1.2,cont_theo_seg|op_sgt-pts_vol_out_seg|cont_visu_mesu_jugé|op_mes_dist|op_pointeur_agran|op_pointeur_reduire|op_pointeur_agran,0,8,0,3,2,12,4,0,0,0
+SGT DIST EC29,EC29,Segment + Distance P1.2,cont_theo_seg|op_sgt-pts_vol_out_seg|cont_visu_mesu_jugé|op_mes_dist|op_dlt_all|op_sgt-pts_vol_out_seg|op_mes_dist|op_pointeur_agran,1,17,0,1,4,16,2,0,0,0
+SGT DIST EC35,EC35,Distance  + Segment P2.3,op_mes_dist|cont_visu_mesu_lect|op_sgt-pts_const_out_seg|op_pointeur_depl_prec|op_pointeur_agran|op_pointeur_reduire,0,8,0,3,0,14,2,0,0,0
+SGT LG ED11,ED11,Segment  + Longueur P2.4,cont_theo_seg|op_sgt-pts_vol_out_seg|op_mes_long|op_pointeur_reduire|op_pointeur_agran|op_pointeur_reduire|op_pointeur_agran|cont_visu_mesu_lect,0,6,0,4,2,12,4,0,0,0
+SGT LG ED18,ED18,Segment  + Longueur P2.4,cont_theo_seg|op_sgt-pts_vol_out_seg|op_mes_long|op_pointeur_agran|op_pointeur_reduire|cont_visu_mesu_lect,0,6,0,2,2,8,2,0,0,0
+SGT LG ED14,ED14,Segment  + Longueur P2.4,cont_theo_seg|op_sgt-pts_vol_out_seg|op_mes_long|op_pointeur_agran|op_pointeur_reduire|cont_visu_mesu_lect,0,6,0,2,2,8,2,0,0,0
+SGT LG ED15,ED15,Segment  + Longueur P2.4,cont_theo_seg|op_sgt-pts_vol_out_seg|op_mes_long|op_pointeur_reduire|op_pointeur_agran|cont_visu_mesu_lect,0,6,0,2,2,8,2,0,0,0
+SGT LG EC13,EC13,Segment  + Longueur P2.4,cont_instr_mesure_longueur|cont_theo_seg|op_sgt-pts_vol_out_seg|op_mes_long|op_pointeur_agran|cont_visu_mesu_jugé|cont_visu_mesu_lect,0,6,0,1,2,6,2,0,0,0
+SGT LG EC29,EC29,Segment  + Longueur P2.4,cont_theo_seg|op_sgt-pts_vol_out_seg|cont_instr_mesure_longueur|op_mes_dist|op_pointeur_agran|op_pointeur_reduire|op_pointeur_depl_lib|op_pointeur_depl_lib|op_pointeur_reduire|op_pointeur_agran,0,8,0,6,4,16,4,0,0,0
+SGT LG EC35,EC35,Segment  + Longueur P2.4,cont_instr_mesure_longueur|cont_theo_seg|op_sgt-pts_vol_out_seg|cont_instr_mesure_longueur|op_mes_long|op_pointeur_agran|op_pointeur_reduire|op_pointeur_agran,0,6,0,3,2,10,3,0,0,0
+Decimètre ED11,ED11,Segment avec Décimètre,cont_theo_seg|op_seg_dec|op_mes_dec|cont_instr_mesu_deci,0,8,0,0,1,7,0,0,0,0
+Decimètre ED18,ED18,Segment avec Décimètre,cont_theo_seg|op_pointeur_depl_prec|op_sgt-pts_vol_out_seg|cont_instr_mesu_deci|op_mes_dec|cont_instr_mesu_deci,0,8,0,1,2,8,0,0,0,0
+Decimètre ED14,ED14,Segment avec Décimètre,cont_theo_seg|op_sgt-pts_vol_out_seg|op_pointeur_reduire|cont_theo_seg|op_sgt-pts_vol_out_dec,0,8,0,1,4,6,1,0,0,0
+Decimètre ED15,ED15,Segment avec Décimètre,cont_theo_seg|op_sgt-pts_vol_out_dec,0,4,0,0,2,2,0,0,0,0
+Decimètre EC13,EC13,Segment avec Décimètre,cont_theo_seg|op_sgt-pts_vol_out_dec|cont_visu_mesu_lect,0,4,0,0,2,2,0,0,0,0
+Decimètre EC29,EC29,Segment avec Décimètre,cont_theo_seg|op_sgt-pts_vol_out_seg|cont_instr_mesu_deci|op_mes_dec,0,8,0,0,2,6,0,0,0,0
+Decimètre EC35,EC35,Segment avec Décimètre,cont_theo_seg|op_pointeur_depl_prec|op_sgt-pts_vol_out_dec|op_sgt-pt_const_pt_vol_out_dec,0,8,0,1,3,7,0,0,0,0
