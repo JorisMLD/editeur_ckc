@@ -10,7 +10,7 @@ Ce document décrit l'architecture du code. Pour l'installation et l'utilisation
 
 Le domaine repose sur quelques notions imbriquées.
 
-Les **DEME** (anciennement « infra-maths » ou IM) sont les actions élémentaires observables, codées de I1 à I11. Chaque DEME porte un coût selon trois dimensions : manipulation (`m`), perception visuelle (`v`) et planification (`p`).
+Les **DEME** (anciennement « infra-maths » ou IM) sont les actions élémentaires observables, codées de I1 à I11. Chaque DEME porte un coût selon trois dimensions : manipulation (`m`, notée c_M), perception (`pe`, notée c_P) et fonctions exécutives (`fe`, notée c_FE, anciennement « planification »).
 
 Les **opérateurs** sont des actions instrumentales, les **contrôles** des vérifications. Chacun mobilise un certain nombre de DEME, indiqué par un décompte dans les colonnes I1 à I11 de son fichier.
 
@@ -32,15 +32,15 @@ où `mult_dim` et `mult_DEME` valent 1 dans le cas nominal, et prennent les vale
 
 Le format retenu est le CSV, pour sa simplicité, sa lisibilité en texte brut et sa robustesse à la synchronisation. Tous les fichiers sont attendus en UTF-8, mais le chargement tolère aussi latin-1 et cp1252 par détection automatique.
 
-`DEME.csv` — table des actions élémentaires. Colonnes : code (numérique, normalisé en I1…I11 à la lecture), libellé de l'action, et les trois coûts (manipulation, perception visuelle, planification).
+`DEME.csv` : table des actions élémentaires. Colonnes : `clef` (par exemple `deme_clic_simple`, sert aux correspondances), `numero` (sert à l'affichage δₙ), libellé de l'action, et les trois coûts. En-têtes de coût reconnus : « Manipulation », « Perception… », « Fonctions exécutives » ou l'ancien « Planification… ».
 
-`operateurs.csv` — un opérateur par ligne. Colonnes utiles : une colonne de catégorie et une de numéro (les deux premières, sans en-tête explicite), `clef`, `Nom`, finalité, schème, détail, et les colonnes de décompte I1…I11.
+`operateurs.csv` — un opérateur par ligne. Colonnes utiles : une colonne de catégorie et une de numéro (les deux premières, sans en-tête explicite), `clef`, `Nom`, finalité, schème, détail, et une colonne de décompte par DEME, nommée par sa clef (`deme_clic_simple`, …).
 
-`controles.csv` — un contrôle par ligne. Structure analogue : catégorie et numéro en tête, `Clef`, `Nom`, deux assertions, et les colonnes I1…I11.
+`controles.csv` — un contrôle par ligne. Structure analogue : catégorie et numéro en tête, `Clef`, `Nom`, deux assertions, et les colonnes de décompte DEME.
 
 `procedures.csv` — géré par l'application. Colonnes : `clef`, `nom`, `description`, `deroulement` (les clés d'étapes séparées par `|`).
 
-`profils.csv` — format large, un profil par ligne. Colonnes : `clef_profil`, `nom_profil`, les multiplicateurs globaux `mult_m`, `mult_v`, `mult_p`, puis un multiplicateur par DEME `mult_I1`…`mult_I11`.
+`profils.csv` — format large, un profil par ligne. Colonnes : `clef_profil`, `nom_profil`, les multiplicateurs globaux `mult_m` (manipulation), `mult_pe` (perception), `mult_fe` (fonctions exécutives), puis un multiplicateur par DEME `mult_<clef>`. Une cellule vide vaut 1. L'ancien format (`mult_v` = perception, `mult_p` = planification) est converti automatiquement à la lecture, avec un avertissement. Le nom `mult_pe` n'ayant jamais existé auparavant, aucune colonne ne peut changer de sens par erreur.
 
 ---
 
@@ -68,13 +68,13 @@ Le script est une application Streamlit d'un seul tenant, organisée en sections
 
 ### 3.4. Interface
 
-`button_grid` et `button_grid_grouped` produisent les grilles de boutons ; la seconde regroupe les éléments par catégorie dans des blocs repliables (`st.expander`), en préservant l'ordre d'apparition des catégories. Un clic sur un bouton ajoute la clé correspondante au déroulement en cours.
+`button_grid` et `button_grid_grouped` produisent les grilles de boutons ; la seconde place les boutons en flux continu et insère une case colorée non cliquable au début de chaque catégorie, sans retour à la ligne. Un clic sur un bouton ajoute la clé correspondante au déroulement en cours.
 
 Le corps du script construit ensuite la barre latérale (choix des fichiers, profil actif, réglages d'affichage, export), le tableau des procédures existantes avec leurs coûts, les formulaires de création et d'édition, et la zone de construction encapsulée dans un conteneur à hauteur fixe avec ascenseur.
 
 ### 3.5. Export LaTeX
 
-`export_latex` produit un fichier `.tex` horodaté contenant quatre tableaux (DEME, opérateurs, contrôles, procédures). Les numéros de ligne sont repris de la colonne de numéro du CSV via `fmt_numero` (qui préserve les valeurs comme « 11bis » tout en supprimant les décimales parasites). À chaque changement de catégorie, une ligne pleine largeur (`\multicolumn`) est insérée en en-tête de groupe. `escape_latex` échappe les caractères spéciaux. Les références croisées utilisent des macros `\rref`, `\cref`, `\pref` à définir dans le préambule du document LaTeX cible.
+`export_latex` produit un fichier `.tex` horodaté contenant quatre tableaux (DEME, opérateurs, contrôles, procédures). Les numéros de ligne sont repris de la colonne de numéro du CSV via `fmt_numero` (qui préserve les valeurs comme « 11bis » tout en supprimant les décimales parasites). À chaque changement de catégorie, une ligne pleine largeur (`\multicolumn`) est insérée en en-tête de groupe. `escape_latex` échappe les caractères spéciaux. Chaque ligne pose une étiquette via `\cKclabel{numéro}{clef}` : dans le texte de l'article, `\rref{op_…}`, `\cref{cont_…}`, `\pref{proc_…}` et `\dref{deme_…}` affichent rᵢ, σⱼ, ρₖ, δₙ avec le bon numéro (deux compilations). Le tableau des procédures a deux colonnes de déroulement, codes et clefs ; les clefs se coupent aux tirets bas.
 
 ---
 
